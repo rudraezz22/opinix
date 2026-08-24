@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#121110] text-[#e9e6df] antialiased;
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    @apply font-semibold tracking-tight text-[#f4f1ea];
+  }
+
+  :focus-visible {
+    outline: 2px solid #d9a441;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply border border-[#2b2823] bg-[#1a1815];
+  }
+
+  .card {
+    @apply surface rounded-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#d9a441] text-[#1a1408] transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-[#c79436];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold border border-[#3a352d] bg-transparent text-[#e9e6df] transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    @apply bg-[#242019];
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#8f3b30] text-[#fbeae7] transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    @apply bg-[#7c3329];
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 bg-[#14120f] border border-[#3a352d] rounded-md text-[#e9e6df] placeholder-[#6f695e] focus:outline-none focus:border-[#d9a441] transition-colors;
+  }
+
+  .label-field {
+    @apply block text-sm font-medium text-[#b5aea1] mb-1.5;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium text-[#b5aea1] transition-colors;
+  }
+
+  .nav-item:hover {
+    @apply bg-[#242019] text-[#e9e6df];
+  }
+
+  .nav-item-active {
+    @apply bg-[#26221b] text-[#f4f1ea];
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-md bg-[#242019];
+  }
+
+  .spinner {
+    @apply inline-block h-5 w-5 rounded-full border-2 border-[#3a352d] border-t-[#d9a441] animate-spin;
+  }
+}
